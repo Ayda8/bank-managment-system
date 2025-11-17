@@ -1,4 +1,6 @@
-package org.example;
+package org.example.users;
+
+import org.example.account.BankAccount;
 
 public class Customer extends User {
     private double balance;

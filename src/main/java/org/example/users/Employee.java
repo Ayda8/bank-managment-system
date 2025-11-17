@@ -1,4 +1,4 @@
-package org.example;
+package org.example.users;
 
 public class Employee extends User {
     private double salary;

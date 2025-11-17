@@ -1,6 +1,9 @@
-package org.example;
+package org.example.account;
 
-public class BankAccount {
+import org.example.managment.BankActions;
+import org.example.users.Customer;
+
+public class BankAccount implements BankActions {
     private static long nextAccountNumber = 12345678911121314L;
     private final long accountNumber;
     private double balance;
@@ -12,11 +15,13 @@ public class BankAccount {
         this.accountNumber = ++nextAccountNumber;
     }
 
+    @Override
     public void deposit(double amount) {
         if (amount>0)
         balance += amount;
     }
 
+    @Override
     public void withdraw(double amount) {
         if ( amount > 0 && balance >= amount)
             balance -= amount;

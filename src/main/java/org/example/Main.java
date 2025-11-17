@@ -1,5 +1,9 @@
 package org.example;
 
+import org.example.account.BankAccount;
+import org.example.managment.BankSystem;
+import org.example.users.*;
+
 import java.util.ArrayList;
 
 public class Main {

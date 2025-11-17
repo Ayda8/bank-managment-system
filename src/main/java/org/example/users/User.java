@@ -1,6 +1,8 @@
-package org.example;
+package org.example.users;
 
-public class User {
+import org.example.managment.Printable;
+
+public class User implements Printable {
     private String name;
     private int age;
     private String gender;
@@ -54,7 +56,7 @@ public class User {
 
 
     }
-
+    @Override
     public void printInfo() {
         System.out.println("Name: " + name + ", Age: " + age + ", Gender: " + gender);
     }

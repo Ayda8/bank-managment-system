@@ -1,4 +1,4 @@
-package org.example;
+package org.example.users;
 
 public class Support extends User {
     private String department;
