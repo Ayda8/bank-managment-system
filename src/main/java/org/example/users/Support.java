@@ -12,11 +12,11 @@ public class Support extends User {
     public void setDepartment(String department) { this.department = department; }
 
     public void helpCustomer(String customerName) {
-        System.out.println("Support " + getName() + " helped customer " + customerName + " from " + department + " department.");
+        System.out.println("support " + getName() + " helped customer " + customerName + " from " + department + " department.");
     }
 
     @Override
     public void printInfo() {
-        System.out.println("Support: " + getName() + ", Age: " + getAge() + ", Gender: " + getGender() + ", Department: " + department);
+        System.out.println("support: " + getName() + ", age: " + getAge() + ", gender: " + getGender() + ", department: " + department);
     }
 }

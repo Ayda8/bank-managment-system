@@ -23,7 +23,7 @@ public class User implements Printable {
         if (nationalId !=null && nationalId.matches("\\d{10}"))
         this.nationalId = nationalId;
         else
-            System.out.println("National ID must be a 10-digit number.");
+            System.out.println("national ID must be a 10-digit number.");
     }
 
 

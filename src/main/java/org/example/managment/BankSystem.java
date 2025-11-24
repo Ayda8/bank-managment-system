@@ -1,8 +1,9 @@
 package org.example.managment;
 
+import org.example.account.BankAccount;
 import org.example.exception.BankException;
 import org.example.exception.ErrorCodes;
-import org.example.account.BankAccount;
+import org.example.exception.MessageErrors;
 import org.example.users.Customer;
 
 import java.util.ArrayList;
@@ -21,30 +22,21 @@ public class BankSystem implements AccountManager {
     }
 
     @Override
-    public Customer findCustomer(String name, String nationalId) {
-        for (Customer customer : customers) {
-            if (customer.getName().equalsIgnoreCase(name)
-                    && customer.getNationalId().equals(nationalId)) {
-                return customer;
-            }
-        }
-        return null;
+    public Customer findCustomer(String name, String nationalId) throws BankException {
+        return customers.stream()
+                .filter(c -> c.getName().equalsIgnoreCase(name) && c.getNationalId().equals(nationalId))
+                .findFirst()
+                .orElseThrow(() -> new BankException(
+                        ErrorCodes.CUSTOMER_NOT_FOUND,
+                        MessageErrors.CUSTOMER_NOT_FOUNDED
+                ));
     }
 
     @Override
-    public void removeCustomer(String name, String nationalId) {
-        try {
-            Customer toRemove = findCustomer(name, nationalId);
-            if (toRemove == null) {
-                throw new BankException(ErrorCodes.CUSTOMER_NOT_FOUND);
-            }
-
-            customers.remove(toRemove);
-            AdvancedBankLogger.logInfo("مشتری با نام (" + name + ") و کدملی (" + nationalId + ") با موفقیت حذف شد.");
-
-        } catch (BankException e) {
-            AdvancedBankLogger.logError(e);
-        }
+    public void removeCustomer(String name, String nationalId) throws BankException {
+        Customer toRemove = findCustomer(name, nationalId);
+        customers.remove(toRemove);
+        AdvancedBankLogger.logInfo("مشتری با نام " + name + " و کد ملی " + nationalId + " با موفقیت حذف شد.");
     }
 
     @Override
@@ -54,27 +46,23 @@ public class BankSystem implements AccountManager {
             Customer sender = findCustomer(senderName, senderNationalId);
             Customer receiver = findCustomer(receiverName, receiverNationalId);
 
-            if (sender == null || receiver == null) {
-                throw new BankException(ErrorCodes.CUSTOMER_NOT_FOUND);
-            }
-
             if (sender.equals(receiver)) {
-                throw new BankException(ErrorCodes.SAME_ACCOUNT_TRANSFER);
+                throw new BankException(ErrorCodes.SAME_ACCOUNT_TRANSFER, MessageErrors.SAME_ACCOUNT_TRANSFER);
             }
 
             BankAccount senderAccount = sender.getBankAccount();
             BankAccount receiverAccount = receiver.getBankAccount();
 
             if (senderAccount == null || receiverAccount == null) {
-                throw new BankException(ErrorCodes.ACCOUNT_NOT_FOUND);
+                throw new BankException(ErrorCodes.ACCOUNT_NOT_FOUND, MessageErrors.ACCOUNT_NOT_FOUND);
             }
 
             if (amount <= 0) {
-                throw new BankException(ErrorCodes.INVALID_AMOUNT);
+                throw new BankException(ErrorCodes.INVALID_AMOUNT, MessageErrors.INVALID_AMOUNT);
             }
 
             if (senderAccount.getBalance() < amount) {
-                throw new BankException(ErrorCodes.INSUFFICIENT_FUNDS);
+                throw new BankException(ErrorCodes.INSUFFICIENT_FUNDS, MessageErrors.INSUFFICIENT_FUNDS);
             }
 
             senderAccount.withdraw(amount);

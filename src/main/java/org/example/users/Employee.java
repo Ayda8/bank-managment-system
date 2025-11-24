@@ -18,7 +18,7 @@ public class Employee extends User {
         if (salary > 100)
             this.salary = salary;
         else
-            System.out.println("Salary must be greater than 100");
+            System.out.println("salary must be greater than 100");
 
 
 

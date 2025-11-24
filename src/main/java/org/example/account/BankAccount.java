@@ -1,5 +1,9 @@
 package org.example.account;
 
+import org.example.exception.BankException;
+import org.example.exception.ErrorCodes;
+import org.example.exception.MessageErrors;
+import org.example.managment.AdvancedBankLogger;
 import org.example.managment.BankActions;
 import org.example.users.Customer;
 
@@ -16,17 +20,18 @@ public class BankAccount implements BankActions {
     }
 
     @Override
-    public void deposit(double amount) {
-        if (amount>0)
+    public void deposit(double amount) throws BankException {
+        if (amount <= 0) throw new BankException(ErrorCodes.INVALID_AMOUNT, MessageErrors.INVALID_AMOUNT);
         balance += amount;
+        AdvancedBankLogger.logInfo("واریز " + amount + " انجام شد. موجودی فعلی: " + balance);
     }
 
     @Override
-    public void withdraw(double amount) {
-        if ( amount > 0 && balance >= amount)
-            balance -= amount;
-        else
-            System.out.println("Insufficient funds");
+    public void withdraw(double amount) throws BankException {
+        if (amount <= 0) throw new BankException(ErrorCodes.INVALID_AMOUNT, MessageErrors.INVALID_AMOUNT);
+        if (amount > balance) throw new BankException(ErrorCodes.INSUFFICIENT_FUNDS, MessageErrors.INSUFFICIENT_FUNDS);
+        balance -= amount;
+        AdvancedBankLogger.logInfo("برداشت " + amount + " انجام شد. موجودی فعلی: " + balance);
     }
 
     public long getAccountNumber() {
@@ -35,5 +40,9 @@ public class BankAccount implements BankActions {
 
     public double getBalance() {
         return balance;
+    }
+
+    public Customer getOwner() {
+        return owner;
     }
 }

@@ -9,5 +9,6 @@ public class AdvancedBankLogger {
 
     public static void logError(BankException e) {
         System.out.println("error [" + e.getErrorCode() + "]: " + e.getMessage());
+
     }
 }

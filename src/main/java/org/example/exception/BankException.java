@@ -1,18 +1,15 @@
 package org.example.exception;
 
 public class BankException extends Exception {
-    private String errorCode;
+    private final ErrorCodes errorCode;
 
-    public BankException(String errorCode, String message) {
-        super(message);
+    public BankException(ErrorCodes errorCode) {
+        super(MessageErrors.getMessage(errorCode));
         this.errorCode = errorCode;
     }
 
-    public BankException(ErrorCodes errorCodes) {
-        this.errorCode = errorCode;
-    }
-
-    public String getErrorCode() {
+    public ErrorCodes getErrorCode() {
         return errorCode;
     }
 }
+

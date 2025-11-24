@@ -23,6 +23,6 @@ public class Customer extends User {
 
     @Override
     public void printInfo() {
-        System.out.println("Customer: " + getName() + ", Age: " + getAge() + ", Gender: " + getGender() + ", Balance: " + balance);
+        System.out.println("customer: " + getName() + ", age: " + getAge() + ", gender: " + getGender() + ", balance: " + balance);
     }
 }
