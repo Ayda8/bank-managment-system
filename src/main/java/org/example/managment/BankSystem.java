@@ -1,5 +1,7 @@
 package org.example.managment;
 
+import java.math.BigDecimal;
+
 import org.example.account.BankAccount;
 import org.example.exception.BankException;
 import org.example.exception.ErrorCodes;
@@ -37,7 +39,7 @@ public class BankSystem implements AccountManager {
 
     @Override
     public void transferMoney(String senderName, String senderNationalId,
-                              String receiverName, String receiverNationalId, double amount) {
+                              String receiverName, String receiverNationalId, BigDecimal amount) {
         try {
             Customer sender = findCustomer(senderName, senderNationalId);
             Customer receiver = findCustomer(receiverName, receiverNationalId);
@@ -53,11 +55,9 @@ public class BankSystem implements AccountManager {
                 throw new BankException(ErrorCodes.ACCOUNT_NOT_FOUND);
             }
 
-            if (amount <= 0) {
-                throw new BankException(ErrorCodes.INVALID_AMOUNT);
-            }
+            amount = org.example.account.MoneyAmounts.positive(amount);
 
-            if (senderAccount.getBalance() < amount) {
+            if (senderAccount.getBalance().compareTo(amount) < 0) {
                 throw new BankException(ErrorCodes.INSUFFICIENT_FUNDS);
             }
 

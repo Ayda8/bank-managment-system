@@ -1,8 +1,10 @@
 package org.example.managment;
 
+import java.math.BigDecimal;
+
 import org.example.exception.BankException;
 
 public interface BankActions {
-    void deposit(double amount) throws BankException;
-    void withdraw(double amount) throws BankException;
+    void deposit(BigDecimal amount) throws BankException;
+    void withdraw(BigDecimal amount) throws BankException;
 }
