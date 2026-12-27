@@ -5,13 +5,15 @@ import org.example.managment.BankSystem;
 import org.example.users.*;
 
 import java.util.ArrayList;
+import org.example.exception.BankException;
+import org.example.managment.AdvancedBankLogger;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws BankException {
 
         User[] users = {
                 new Customer("Ali", 22, "Male", "1234567891",29000),
-                new Admin("Aida", 30, "Female", "2211334455","manager"),
+                new Employee("Aida", 30, "Female", "2211334455", 95000, "manager"),
                 new Support("Arian", 25, "Male", "3322113344","programmer")
         };
 
@@ -55,7 +57,11 @@ public class Main {
         saraAccount.withdraw(300);
 
         System.out.println("\n--- Invalid Withdraw Test ---");
-        saraAccount.withdraw(30000);
+        try {
+            saraAccount.withdraw(30000);
+        } catch (BankException e) {
+            AdvancedBankLogger.logError(e);
+        }
 
         BankSystem bankSystem = new BankSystem();
 

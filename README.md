@@ -25,16 +25,16 @@ flowchart LR
 - Domain-specific exceptions, error codes and console logging.
 - User and employee modeling.
 
-## Build status
+## Build and test
 
-The Maven configuration targets Java 23. The current entry point references an `Admin` class absent from the repository tree, so the project is not currently build-ready. Compilation has not been independently run for this documentation update.
-
-Once the missing class and any remaining compilation errors are resolved, the intended commands are:
+Requires JDK 23 and Maven.
 
 ```sh
-mvn clean package
+mvn clean verify
 java -cp target/classes org.example.Main
 ```
+
+The foundation update aligns exception constructors, replaces the missing Admin demo reference with Employee, and adds JUnit tests and CI. Build verification is pending until CI runs.
 
 ## Engineering roadmap
 
