@@ -1,5 +1,7 @@
 package org.example;
 
+import java.math.BigDecimal;
+
 import org.example.account.BankAccount;
 import org.example.managment.BankSystem;
 import org.example.users.*;
@@ -12,7 +14,7 @@ public class Main {
     public static void main(String[] args) throws BankException {
 
         User[] users = {
-                new Customer("Ali", 22, "Male", "1234567891",29000),
+                new Customer("Ali", 22, "Male", "1234567891"),
                 new Employee("Aida", 30, "Female", "2211334455", 95000, "manager"),
                 new Support("Arian", 25, "Male", "3322113344","programmer")
         };
@@ -41,8 +43,8 @@ public class Main {
         zahra.setName("Nima");
         zahra.printInfo();
 
-        Customer sara = new Customer("Sara", 22, "Female", "0011111111",0);
-        sara.openAccount(12000);
+        Customer sara = new Customer("Sara", 22, "Female", "0011111111");
+        sara.openAccount(new BigDecimal("12000"));
         BankAccount saraAccount = sara.getBankAccount();
 
         System.out.println("\n--- Account Info ---");
@@ -51,31 +53,31 @@ public class Main {
         System.out.println("Balance: " + saraAccount.getBalance());
 
         System.out.println("\n--- Deposit Test ---");
-        saraAccount.deposit(500);
+        saraAccount.deposit(new BigDecimal("500"));
 
         System.out.println("\n--- Withdraw Test ---");
-        saraAccount.withdraw(300);
+        saraAccount.withdraw(new BigDecimal("300"));
 
         System.out.println("\n--- Invalid Withdraw Test ---");
         try {
-            saraAccount.withdraw(30000);
+            saraAccount.withdraw(new BigDecimal("30000"));
         } catch (BankException e) {
             AdvancedBankLogger.logError(e);
         }
 
         BankSystem bankSystem = new BankSystem();
 
-        Customer sepehr = new Customer("Sepehr", 25, "Male", "9922334411",0);
-        Customer gandom = new Customer("Gandom", 20, "Female", "9922334422",0);
+        Customer sepehr = new Customer("Sepehr", 25, "Male", "9922334411");
+        Customer gandom = new Customer("Gandom", 20, "Female", "9922334422");
 
         bankSystem.addCustomer(sepehr);
         bankSystem.addCustomer(gandom);
 
-        sepehr.openAccount(1000);
-        gandom.openAccount(500);
+        sepehr.openAccount(new BigDecimal("1000"));
+        gandom.openAccount(new BigDecimal("500"));
 
         System.out.println("\n--- Transfer Test ---");
-        bankSystem.transferMoney("Sepehr", "9922334411", "Gandom", "9922334422", 200);
+        bankSystem.transferMoney("Sepehr", "9922334411", "Gandom", "9922334422", new BigDecimal("200"));
 
         System.out.println("\n--- Final Balances ---");
         System.out.println("Sepehr's balance: " + sepehr.getBankAccount().getBalance());

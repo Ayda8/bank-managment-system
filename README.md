@@ -41,15 +41,19 @@ The foundation update aligns exception constructors, replaces the missing Admin 
 | Priority | Improvement |
 | --- | --- |
 | 1 | Restore compilation and add automated unit tests |
-| 2 | Replace floating-point money with BigDecimal and explicit rounding |
-| 3 | Validate initial balances and non-finite amounts |
+| 2 | BigDecimal account amounts and explicit scale policy (implemented; CI pending) |
+| 3 | Validate account amounts and initial balances (implemented; CI pending) |
 | 4 | Make transfers atomic and expose failures to callers |
 | 5 | Add persistence, concurrency controls and safe audit logging |
 | 6 | Add CI and document invariants |
 
+## Monetary policy
+
+Account amounts use BigDecimal with two decimal places and reject excess precision rather than rounding. This is a single unspecified currency prototype, not a multi-currency model. Customer balances are derived from the account rather than duplicated. Employee salary remains outside this migration. Transfers are not atomic or concurrency-safe yet.
+
 ## Scope and limitations
 
-This is a learning prototype, not a production banking system. It uses in-memory state and double balances, has no transactional persistence or authentication, and does not guarantee atomic transfers. Console logging currently includes customer identifiers; use synthetic data only. No real financial transactions should be processed with this code.
+This is a learning prototype, not a production banking system. It uses in-memory state and BigDecimal account balances, has no transactional persistence or authentication, and does not guarantee atomic transfers. Console logging currently includes customer identifiers; use synthetic data only. No real financial transactions should be processed with this code.
 
 ## Technology
 

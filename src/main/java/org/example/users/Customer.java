@@ -1,19 +1,18 @@
 package org.example.users;
 
+import java.math.BigDecimal;
+
 import org.example.account.BankAccount;
+import org.example.exception.BankException;
 
 public class Customer extends User {
-    private double balance;
     private BankAccount bankAccount;
 
-    public Customer(String name, int age, String gender, String nationalId,double balance) {
+    public Customer(String name, int age, String gender, String nationalId) {
         super(name, age, gender,nationalId);
-        this.balance = balance;
     }
-    public double getBalance() { return balance; }
-    public void setBalance(double balance) { this.balance = balance; }
 
-    public void openAccount(double initialBalance){
+    public void openAccount(BigDecimal initialBalance) throws BankException {
         this.bankAccount = new BankAccount(this,initialBalance);
         System.out.println(" open account for " +" "+ getName());
     }
@@ -23,6 +22,6 @@ public class Customer extends User {
 
     @Override
     public void printInfo() {
-        System.out.println("customer: " + getName() + ", age: " + getAge() + ", gender: " + getGender() + ", balance: " + balance);
+        System.out.println("customer: " + getName() + ", age: " + getAge() + ", gender: " + getGender() + ", balance: " + (bankAccount == null ? "no account" : bankAccount.getBalance()));
     }
 }
