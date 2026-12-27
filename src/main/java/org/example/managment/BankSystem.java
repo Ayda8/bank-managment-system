@@ -3,7 +3,6 @@ package org.example.managment;
 import org.example.account.BankAccount;
 import org.example.exception.BankException;
 import org.example.exception.ErrorCodes;
-import org.example.exception.MessageErrors;
 import org.example.users.Customer;
 
 import java.util.ArrayList;
@@ -26,10 +25,7 @@ public class BankSystem implements AccountManager {
         return customers.stream()
                 .filter(c -> c.getName().equalsIgnoreCase(name) && c.getNationalId().equals(nationalId))
                 .findFirst()
-                .orElseThrow(() -> new BankException(
-                        ErrorCodes.CUSTOMER_NOT_FOUND,
-                        MessageErrors.CUSTOMER_NOT_FOUNDED
-                ));
+                .orElseThrow(() -> new BankException(ErrorCodes.CUSTOMER_NOT_FOUND));
     }
 
     @Override
@@ -47,22 +43,22 @@ public class BankSystem implements AccountManager {
             Customer receiver = findCustomer(receiverName, receiverNationalId);
 
             if (sender.equals(receiver)) {
-                throw new BankException(ErrorCodes.SAME_ACCOUNT_TRANSFER, MessageErrors.SAME_ACCOUNT_TRANSFER);
+                throw new BankException(ErrorCodes.SAME_ACCOUNT_TRANSFER);
             }
 
             BankAccount senderAccount = sender.getBankAccount();
             BankAccount receiverAccount = receiver.getBankAccount();
 
             if (senderAccount == null || receiverAccount == null) {
-                throw new BankException(ErrorCodes.ACCOUNT_NOT_FOUND, MessageErrors.ACCOUNT_NOT_FOUND);
+                throw new BankException(ErrorCodes.ACCOUNT_NOT_FOUND);
             }
 
             if (amount <= 0) {
-                throw new BankException(ErrorCodes.INVALID_AMOUNT, MessageErrors.INVALID_AMOUNT);
+                throw new BankException(ErrorCodes.INVALID_AMOUNT);
             }
 
             if (senderAccount.getBalance() < amount) {
-                throw new BankException(ErrorCodes.INSUFFICIENT_FUNDS, MessageErrors.INSUFFICIENT_FUNDS);
+                throw new BankException(ErrorCodes.INSUFFICIENT_FUNDS);
             }
 
             senderAccount.withdraw(amount);
